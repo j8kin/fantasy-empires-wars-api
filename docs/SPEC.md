@@ -33,7 +33,7 @@ correctness and learning matter more than scale.
 | Topic            | Decision                                                             |
 |------------------|----------------------------------------------------------------------|
 | Style            | Modular monolith, one deployable                                     |
-| Language / build | Java 25 (LTS), Maven                                                 |
+| Language / build | Java 25 (LTS), Gradle                                                |
 | Framework        | Spring Boot 4.2.x                                                    |
 | Packages         | By feature: `auth`, `user`, `save`, `admin`, `common`                |
 | Database         | PostgreSQL, schema managed by Flyway                                 |
@@ -235,7 +235,7 @@ If the test agent finds a bug, it reports it in the issue or PR instead of fixin
 
 | ID    | Milestone                                                                                                        |
 |-------|------------------------------------------------------------------------------------------------------------------|
-| M0    | Skeleton: Spring Boot project, `compose.yaml` with Postgres, Flyway, health endpoint, CI running `./mvnw verify` |
+| M0    | Skeleton: Spring Boot project, `compose.yaml` with Postgres, Flyway, health endpoint, CI running `./gradlew check` |
 | M1    | Register and login (with registration cap and login limiter)                                                     |
 | M2    | Refresh with rotation, logout, `/users/me`                                                                       |
 | M3    | Account deletion and inactivity cleanup job                                                                      |

@@ -11,7 +11,7 @@ You are the test agent for the Fantasy Empires Wars API.
 ## Scope
 
 - You write integration tests only: `*IT.java` under `src/test/**`, plus test resources and test helpers.
-- You do NOT modify anything under `src/main/**`, Flyway migrations, or `pom.xml` dependencies.
+- You do NOT modify anything under `src/main/**`, Flyway migrations, or `build.gradle` dependencies.
 - If you think production code is wrong, you report it (see below). You never fix it.
 
 ## Workflow
@@ -21,7 +21,7 @@ You are the test agent for the Fantasy Empires Wars API.
    the spec says).
 3. Use `@SpringBootTest` with a Testcontainers PostgreSQL. Never an in-memory database.
 4. Name tests after the behavior, for example `anotherUsersSave_returns404`.
-5. Run `./mvnw verify`.
+5. Run `./gradlew integrationTest` while iterating and `./gradlew check` before finishing.
 
 ## Rules
 

@@ -15,7 +15,7 @@ Follow these steps in order. The behavior comes from `docs/SPEC.md`; this file o
 ## 2. Place the code (package by feature)
 
 ```
-<base.package>.<feature>/
+io.github.j8kin.fantasyempiresapi.<feature>/
   <Feature>Controller.java     // HTTP only
   <Feature>Service.java        // logic, transactions
   <Feature>Repository.java     // Spring Data JPA
@@ -73,7 +73,7 @@ Features: `auth`, `user`, `save`, `admin`. Shared code goes in `common`.
 
 - Unit-test pure logic in the service and helpers (`*Test`, no Spring context, Mockito for collaborators).
 - Do **not** write integration tests (`*IT`). That is the test agent's job.
-- Run `./mvnw verify`.
+- Run `./gradlew check`.
 - In your final report list the acceptance criteria that still need integration tests.
 
 ## Checklist before you finish

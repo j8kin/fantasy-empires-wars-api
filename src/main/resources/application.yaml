@@ -1,0 +1,22 @@
+spring:
+  application:
+    name: fantasyempiresapi
+  datasource:
+    # Defaults match compose.yaml and are for LOCAL development only.
+    # Deployed environments must set DB_URL, DB_USER and DB_PASSWORD.
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/fantasyempires}
+    username: ${DB_USER:fantasy}
+    password: ${DB_PASSWORD:fantasy}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate   # schema is owned by Flyway migrations, never by Hibernate
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never

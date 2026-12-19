@@ -38,6 +38,29 @@ dependencies {
 	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
 
+// Unit tests: *Test classes, no Spring context. Integration tests (*IT) run in their own task.
 tasks.named('test') {
 	useJUnitPlatform()
+	filter {
+		excludeTestsMatching '*IT'
+	}
+}
+
+// Integration tests: *IT classes, SpringBootTest against a real PostgreSQL (Testcontainers, needs Docker).
+tasks.register('integrationTest', Test) {
+	description = 'Runs integration tests (*IT).'
+	group = 'verification'
+	testClassesDirs = sourceSets.test.output.classesDirs
+	classpath = sourceSets.test.runtimeClasspath
+	useJUnitPlatform()
+	filter {
+		includeTestsMatching '*IT'
+		failOnNoMatchingTests = false
+	}
+	shouldRunAfter tasks.named('test')
+}
+
+// ./gradlew check runs unit tests and integration tests.
+tasks.named('check') {
+	dependsOn tasks.named('integrationTest')
 }

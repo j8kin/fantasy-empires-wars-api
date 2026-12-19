@@ -19,7 +19,7 @@ You are the code agent for the Fantasy Empires Wars API.
 1. Read `AGENTS.md` and the SPEC.md section named in the task, including its acceptance criteria.
 2. Make a short plan: which classes and migrations change. Keep the change as small as possible.
 3. Implement. Add or update unit tests for pure logic (token service, password rules, cleanup selection, etc.).
-4. Run `./mvnw test` and fix failures. Run `./mvnw verify` before finishing.
+4. Run `./gradlew test` and fix failures. Run `./gradlew check` before finishing.
 5. If the spec is unclear, contradicts itself, or the task needs something outside the spec, stop and ask instead of
    guessing.
 
