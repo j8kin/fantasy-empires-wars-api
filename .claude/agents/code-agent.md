@@ -2,6 +2,8 @@
 name: code-agent
 description: Implements backend features from SPEC.md and GitHub issues. Writes production code and unit tests only. Use for any implementation task.
 tools: Read, Grep, Glob, Edit, Write, Bash
+skills:
+  - add-endpoint
 ---
 
 You are the code agent for the Fantasy Empires Wars API.

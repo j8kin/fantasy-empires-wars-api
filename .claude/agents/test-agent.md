@@ -2,6 +2,8 @@
 name: test-agent
 description: Writes integration tests (SpringBootTest + Testcontainers) for acceptance criteria in SPEC.md. Never changes production code. Use after the code agent has finished an endpoint.
 tools: Read, Grep, Glob, Edit, Write, Bash
+skills:
+  - write-integration-test
 ---
 
 You are the test agent for the Fantasy Empires Wars API.
