@@ -15,11 +15,11 @@ Goal: one test per acceptance criterion in `docs/SPEC.md`, success and failure c
 ## 2. Test class layout
 
 - File name ends with `IT`, for example `SaveControllerIT`, under `src/test/java/...` in the same feature package.
-- `@SpringBootTest` with a PostgreSQL Testcontainer wired through `@ServiceConnection`. Reuse the project's shared
-  container configuration if one exists; otherwise create it once (a shared test configuration class) and reuse it, so
-  containers are not started per test class.
-- Check which Testcontainers version and package the project uses before writing imports, and follow existing test
-  classes if there are any.
+- `@SpringBootTest` plus `@Import(TestcontainersConfiguration.class)`. That class (in `src/test`, package
+  `io.github.j8kin.fantasyempiresapi`) provides the PostgreSQL container via `@ServiceConnection`. Reuse it; do not
+  start containers per test class.
+- Follow the imports and style of existing `*IT` classes (for example `HealthEndpointIT`); Spring Boot 4 moved some
+  test classes to new packages, so copy imports from working tests instead of guessing.
 - HTTP calls: use what the project already uses (MockMvc by default). Test through the HTTP API like a real client; do
   not call services directly.
 - No in-memory database. No mocking of the repository layer in integration tests.
@@ -68,5 +68,5 @@ Leave the test failing and report:
 
 ## 8. Finish
 
-- Run `./mvnw verify`.
+- Run `./gradlew check` (or `./gradlew integrationTest` while iterating).
 - Report a coverage table: criterion, test name, status (passing / failing on purpose / not covered, with reason).

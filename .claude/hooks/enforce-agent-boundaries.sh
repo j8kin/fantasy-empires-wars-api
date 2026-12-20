@@ -81,10 +81,10 @@ if [[ "$TOOL" == "Bash" && -n "$CMD" ]]; then
   # --- role specific rules
   case "$AGENT" in
     test-agent)
-      target_re='(src/main|pom\.xml|db/migration)'
+      target_re='(src/main|pom\.xml|build\.gradle|settings\.gradle|db/migration)'
       write_re='(>|[[:space:]]tee[[:space:]]|sed[[:space:]]+-i|perl[[:space:]]+-i|[[:space:]]mv[[:space:]]|[[:space:]]cp[[:space:]]|[[:space:]]rm[[:space:]]|truncate|git[[:space:]]+(checkout|restore|apply))'
       if [[ "$CMD" =~ $target_re && "$CMD" =~ $write_re ]]; then
-        deny "test-agent must not modify production code, pom.xml or migrations via the shell either."
+        deny "test-agent must not modify production code, build files or migrations via the shell either."
       fi
       ;;
     reviewer)
