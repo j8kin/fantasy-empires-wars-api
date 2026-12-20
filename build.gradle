@@ -68,7 +68,8 @@ tasks.named('check') {
 
 tasks.withType(Test).configureEach {
     testLogging {
-        events 'failed'
-        exceptionFormat 'full'   // full stack trace in the console on failure
+        events 'passed', 'skipped', 'failed'
+        exceptionFormat 'full'   // full stack trace for failures
+        showCauses true
     }
 }
