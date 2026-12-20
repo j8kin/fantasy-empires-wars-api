@@ -28,17 +28,16 @@ jobs:
       - name: Build and test
         run: ./gradlew check --no-daemon --continue
 
-      # Publishes JUnit XML as a PR check with a summary and annotations on failing tests.
+      # Publishes JUnit XML results
       - name: Publish test report
         if: always()
-        uses: mikepenz/action-junit-report@v6
+        uses: dorny/test-reporter@v3
         with:
-          report_paths: '**/build/test-results/**/TEST-*.xml'
-          check_name: Test Report
-          include_passed: true
-          detailed_summary: true
-          group_suite: true
-          include_time_in_summary: true
+          name: Test Report
+          path: '**/build/test-results/**/TEST-*.xml'
+          reporter: java-junit
+          list-suites: all
+          list-tests: all
 
       # Raw XML + HTML reports, downloadable from the workflow run page.
       - name: Upload test reports
