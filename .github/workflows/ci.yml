@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: read
+  checks: write   # needed to publish the test report as a PR check
 
 jobs:
   build:
@@ -22,13 +23,26 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v6
 
-      # Unit tests + integration tests (Testcontainers uses the Docker on the runner)
+      # Unit tests + integration tests (Testcontainers uses the Docker on the runner).
+      # --continue: run integration tests even if unit tests fail, so the report is complete.
       - name: Build and test
-        run: ./gradlew check --no-daemon
+        run: ./gradlew check --no-daemon --continue
 
+      # Publishes JUnit XML as a PR check with a summary and annotations on failing tests.
+      - name: Publish test report
+        if: always()
+        uses: mikepenz/action-junit-report@v6
+        with:
+          report_paths: '**/build/test-results/**/TEST-*.xml'
+          check_name: Test Report
+
+      # Raw XML + HTML reports, downloadable from the workflow run page.
       - name: Upload test reports
-      #  if: failure()  # disable for now: publish all test reports even when tests pass
+        if: always()
         uses: actions/upload-artifact@v7.0.2
         with:
           name: test-reports
-          path: build/reports/tests
+          path: |
+            build/reports/tests
+            build/test-results
+          retention-days: 14
