@@ -43,6 +43,7 @@ tasks.named('test') {
 	useJUnitPlatform()
 	filter {
 		excludeTestsMatching '*IT'
+		failOnNoMatchingTests = false   // a project without unit tests yet must not fail the build
 	}
 }
 
